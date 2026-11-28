@@ -13,8 +13,8 @@ embeddings = HuggingFaceEmbeddings(
 
 load_dotenv()
 class VectorStore:
-    def __init__(self, chunk):
-        self.chunk = chunk
+    def __init__(self, chunks = None):
+        self.chunk = chunks
 
     def get_vector_store(self):
         # DB already exists: just load it
