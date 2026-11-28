@@ -24,22 +24,17 @@ prompt = ChatPromptTemplate.from_messages([
 ])
 
 class Generation:
-    def __init__(self, query, context):
-        self.query = query
-        self.context = context
-
-
-    def invoke(self):
+    def invoke(self, query, context):
         model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
         if not self.context:
             return "I could not find the documents"
 
-        context = "\n\n".join(doc.page_content for doc in self.context)
+        context = "\n\n".join(doc.page_content for doc in context)
 
         chain = prompt | model | StrOutputParser()
 
         return chain.invoke({
-            'question': self.query,
+            'question': query,
             'context': context
         })
