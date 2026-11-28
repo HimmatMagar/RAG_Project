@@ -30,7 +30,7 @@ class Pipeline:
             self.retriever = Retriever(vector_store=db).get_retriever()
         return self.retriever
 
-    def generate(self, query):
+    def invoke(self, query):
         retriever = self._retriever()
         context = retriever.invoke(query)
         result = Generation().invoke(query=query, context=context)
