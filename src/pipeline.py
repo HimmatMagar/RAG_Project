@@ -1,8 +1,9 @@
 import os
-from src.ingestion import DocsLoader
-from src.chunking import Chunking
-from src.indexing import VectorStore, PRESIST_DIR
-from src.retriever import Retriever
+from ingestion import DocsLoader
+from chunking import Chunking
+from indexing import VectorStore, PRESIST_DIR
+from retriever import Retriever
+from generation import Generation
 
 
 class Pipeline:
@@ -10,7 +11,6 @@ class Pipeline:
     def __init__(self):
         self.db = None
         self.retriever = None
-        self.generator = None
 
     def _build_db(self):
         """
@@ -28,10 +28,19 @@ class Pipeline:
         if self.retriever is None:
             db = self._build_db()
             self.retriever = Retriever(vector_store=db).get_retriever()
-            return self.retriever
+        return self.retriever
+
+    def generate(self, query):
+        retriever = self._retriever()
+        context = retriever.invoke(query)
+        generate = Generation(query=query, context=context)
+        result = generate.invoke()
+        return {
+            'query': query,
+            'answer': result
+        }
 
 if __name__ == "__main__":
     pipeline = Pipeline()
-    result = pipeline._retriever()
-    for r in result:
-        print(f"[Page {r.metadata['page_label']}] {r.page_content[:150]}...\n")
+    result = pipeline.generate("What is an assets")
+    print(result)
