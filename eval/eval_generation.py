@@ -9,7 +9,7 @@ from deepeval.metrics import (
 from deepeval.models import OllamaModel
 from deepeval.evaluate import AsyncConfig
 
-from src.pipeline import Pipeline
+from src.generation import Generation
 from src.utils import load_data
 
 
@@ -29,7 +29,7 @@ class GenerationEvaluator:
         )
 
         # Retriever configuration
-        self.generate = Pipeline().generate()
+        self.generate = Generation()
 
         # Evaluation data
         self.golden_data = []
