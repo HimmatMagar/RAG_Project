@@ -27,7 +27,7 @@ class Generation:
     def invoke(self, query, context):
         model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
-        if not self.context:
+        if not context:
             return "I could not find the documents"
 
         context = "\n\n".join(doc.page_content for doc in context)

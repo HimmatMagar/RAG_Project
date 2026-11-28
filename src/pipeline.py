@@ -33,11 +33,11 @@ class Pipeline:
     def generate(self, query):
         retriever = self._retriever()
         context = retriever.invoke(query)
-        generate = Generation(query=query, context=context)
-        result = generate.invoke()
+        result = Generation().invoke(query=query, context=context)
         return {
             'query': query,
-            'answer': result
+            'answer': result,
+            'context': context
         }
 
 if __name__ == "__main__":
