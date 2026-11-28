@@ -2,8 +2,6 @@ from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
 
 
-DB =  "./CHROMA_DB"
-
 class Retriever:
 
     def __init__(self, vector_store):

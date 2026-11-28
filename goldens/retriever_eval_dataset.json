@@ -1,0 +1,53 @@
+[
+    {
+      "id": 1,
+      "question": "What is the central difference between the financial beliefs of the rich dad and the poor dad?",
+      "answer": "The poor dad generally believed in studying hard to obtain a secure job and working for money. The rich dad emphasized learning how money works and building ways for money to work for oneself.",
+      "page_number": [
+        3,
+        4,
+        5
+      ],
+      "section": "Introduction"
+    },
+    {
+      "id": 2,
+      "question": "Why does the author say that financial education is important?",
+      "answer": "The author explains that schools teach scholastic and professional skills but generally do not teach financial skills. Without understanding how money works, people may earn good incomes yet continue to struggle financially.",
+      "page_number": [
+        2,
+        7
+      ],
+      "section": "Introduction"
+    },
+    {
+      "id": 3,
+      "question": "What is the main lesson in Lesson 1, 'The Rich Don't Work for Money'?",
+      "answer": "The poor and middle class work for money, while the rich have money work for them. The lesson encourages people to learn how to make money work for them rather than relying only on wages.",
+      "page_number": [
+        9,
+        22,
+        23
+      ],
+      "section": "Chapter One - Lesson 1"
+    },
+    {
+      "id": 4,
+      "question": "What question does rich dad encourage Robert to ask instead of saying, 'I can't afford it'?",
+      "answer": "Rich dad encourages him to ask, 'How can I afford it?' The author explains that this question makes a person think and search for possibilities, whereas saying 'I can't afford it' can stop that thinking.",
+      "page_number": [
+        3
+      ],
+      "section": "Introduction"
+    },
+    {
+      "id": 5,
+      "question": "According to Lesson 2, what is the difference between an asset and a liability?",
+      "answer": "In the book's explanation, an asset puts money into a person's pocket, while a liability takes money out of a person's pocket. The author advises readers to understand this distinction and focus on acquiring income-generating assets.",
+      "page_number": [
+        48,
+        66
+      ],
+      "section": "Chapter Two - Lesson 2"
+    }
+  ]

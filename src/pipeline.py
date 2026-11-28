@@ -1,8 +1,8 @@
 import os
-from ingestion import DocsLoader
-from chunking import Chunking
-from indexing import VectorStore, PRESIST_DIR
-from retriever import Retriever
+from src.ingestion import DocsLoader
+from src.chunking import Chunking
+from src.indexing import VectorStore, PRESIST_DIR
+from src.retriever import Retriever
 
 
 class Pipeline:
@@ -28,9 +28,7 @@ class Pipeline:
         if self.retriever is None:
             db = self._build_db()
             self.retriever = Retriever(vector_store=db).get_retriever()
-            context = self.retriever.invoke("what is assets?")
-            return context
-
+            return self.retriever
 
 if __name__ == "__main__":
     pipeline = Pipeline()
