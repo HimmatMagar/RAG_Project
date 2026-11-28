@@ -14,12 +14,15 @@ prompt = ChatPromptTemplate.from_messages([
         3. If the context does not contain enough information to answer the question, respond exactly with: "I don't know."
         4. Do not guess, speculate, or partially answer with information that isn't in the context.
 
-        Context:
-        {context}"""
+        <context>
+        {context}
+        </context>"""
     ),
     (
         "human", 
-        "Question: {question}"
+        """<question>
+        {question}
+        </question>"""
     )
 ])
 
