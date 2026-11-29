@@ -1,9 +1,9 @@
 import os
-from ingestion import DocsLoader
-from chunking import Chunking
-from vector import VectorStore, PRESIST_DIR
-from retriever import Retriever
-from generation import Generation
+from src.ingestion import DocsLoader
+from src.chunking import Chunking
+from src.vector import VectorStore, PRESIST_DIR
+from src.retriever import Retriever
+from src.generation import Generation
 
 
 class Pipeline:
