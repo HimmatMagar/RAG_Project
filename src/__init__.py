@@ -30,7 +30,7 @@ class Pipeline:
 
     def _retriever(self):
         if self.retriever is None:
-            self.retriever = Retriever(vector_store=self._build_db()).get_hybrid_retriever()
+            self.retriever = Retriever(vector_store=self._build_db()).get_retriever()
         return self.retriever
 
     def invoke(self, query):
@@ -41,24 +41,25 @@ class Pipeline:
         if not reranked_context:
             return {"query": query, "answer": "No relevant context found.",
                     "context": [], "sources": []}
-        return reranked_context
-        # answer = Generation().invoke(query=query, context=reranked_context)
 
-        # seen, sources = set(), []
-        # for d in reranked_context:
-        #     key = (d.metadata.get("source"), d.metadata.get("page"))
-        #     if key not in seen:
-        #         seen.add(key)
-        #         sources.append({"source": key[0], "page": key[1]})
+        answer = Generation().invoke(query=query, context=reranked_context)
 
-        # return {
-        #     "query": query,
-        #     "answer": answer,
-        #     "context": [d.page_content for d in reranked_context],
-        #     "sources": sources,
-        # }
+        return {
+            'query': query,
+            'answer': answer,
+            "context": [
+                doc.page_content for doc in reranked_context
+            ],
+            "sources": [
+                {
+                    "source": doc.metadata.get("source"),
+                    "page": doc.metadata.get("page")
+                }
+                for doc in reranked_context
+            ]
+        }
 
 if __name__ == "__main__":
-    pipeline = Pipeline()
+    pipeline = Pipeline(docs_path="data/Rich-Dad-Poor-Dad-eBook.pdf")
     result = pipeline.invoke("What is an assets")
-    print(result['sources'])
+    print(result)
