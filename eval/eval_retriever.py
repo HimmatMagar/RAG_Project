@@ -10,7 +10,7 @@ from deepeval.metrics import (
 from deepeval.models import OllamaModel
 from deepeval.evaluate import AsyncConfig
 
-from src.pipeline import Pipeline
+from src import Pipeline
 from src.utils import load_data
 
 
