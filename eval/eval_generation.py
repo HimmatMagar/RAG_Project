@@ -20,7 +20,7 @@ class GenerationEvaluator:
 
     def __init__(self):
         # Evaluation configuration
-        self.golden_data_path = "./goldens/retriever_eval_dataset.json"
+        self.golden_data_path = "./goldens/generator_eval_dataset.json"
         self.threshold = 0.75
         self.judge_model = OllamaModel(
             model="qwen3:4b",
