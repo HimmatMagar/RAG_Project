@@ -1,5 +1,4 @@
-import time
-import torch
+from langchain_core.documents import Document
 from sentence_transformers import CrossEncoder
 
 
@@ -30,15 +29,15 @@ class CrossEncoderReranker:
         )
 
         ranked = sorted(
-            zip(scores, documents),
-            key=lambda item: float(item[0]),
+            zip(documents, scores),
+            key=lambda item: float(item[1]),
             reverse=True,
         )
 
         return [
-            {
-                "score": float(score),
-                "document": doc,
-            }
-            for score, doc in ranked[:top_n]
+            Document(
+                page_content=d.page_content,
+                metadata={**d.metadata, "rerank_score": float(s)},
+            )
+            for d, s in ranked[:top_n]
         ]

@@ -4,7 +4,7 @@ from langchain_community.vectorstores import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 
 
-PRESIST_DIR = "./CHROMA_DB"
+PERSIST_DIR = "./CHROMA_DB"
 COLLECTION_NAME = 'RAG-Assistant'
 
 embeddings = HuggingFaceEmbeddings(
@@ -18,9 +18,9 @@ class VectorStore:
 
     def get_vector_store(self):
         # DB already exists: just load it
-        if os.path.exists(PRESIST_DIR):
+        if os.path.exists(PERSIST_DIR):
             return Chroma(
-                persist_directory=PRESIST_DIR,
+                persist_directory=PERSIST_DIR,
                 embedding_function=embeddings,
                 collection_name=COLLECTION_NAME,
             )
@@ -29,7 +29,7 @@ class VectorStore:
         return Chroma.from_documents(
             documents=self.chunk,
             embedding=embeddings,
-            persist_directory=PRESIST_DIR,
+            persist_directory=PERSIST_DIR,
             collection_name=COLLECTION_NAME,
         )
 
