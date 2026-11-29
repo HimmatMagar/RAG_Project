@@ -13,6 +13,7 @@ class Pipeline:
         self.docs_path = docs_path
         self.db = None
         self.retriever = None
+        self.reranker = CrossEncoderReranker()
 
     def _db_ready(self) -> bool:
         return os.path.isdir(PERSIST_DIR) and bool(os.listdir(PERSIST_DIR))
@@ -35,8 +36,7 @@ class Pipeline:
 
     def invoke(self, query):
         candidates = self._retriever().invoke(query)
-        reranking = CrossEncoderReranker()
-        reranked_context = reranking.rerank(query, documents=candidates)
+        reranked_context = self.reranker.rerank(query, documents=candidates)
 
         if not reranked_context:
             return {"query": query, "answer": "No relevant context found.",

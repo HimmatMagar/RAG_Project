@@ -18,21 +18,20 @@ class Retriever:
             }
         )
 
-    def get_hybrid_retriever(self, chunks, k = 5):
+    def get_hybrid_retriever(self, chunks = None, k = 5):
         bm25_retriever = BM25Retriever.from_documents(chunks)
-        bm25_retriever.k = 5
+        bm25_retriever.k = k
 
         dense_retriever = self.vector_store.as_retriever(
             search_type="similarity",
             search_kwargs={"k": 5},
         )
 
-        hybrid_search = EnsembleRetriever(
+        return EnsembleRetriever(
             retrievers=[bm25_retriever, dense_retriever],
             weights=[0.5, 0.5],
             c=60
         )
-        return hybrid_search
     
 if __name__ == "__main__":
     Retriever()
