@@ -37,10 +37,19 @@ class Pipeline:
         return {
             'query': query,
             'answer': result,
-            'context': context
+            "context": [
+                doc.page_content for doc in context
+            ],
+            "sources": [
+                {
+                    "source": doc.metadata.get("source"),
+                    "page": doc.metadata.get("page")
+                }
+                for doc in context
+            ]
         }
 
 if __name__ == "__main__":
     pipeline = Pipeline()
-    result = pipeline.generate("What is an assets")
-    print(result)
+    result = pipeline.invoke("What is an assets")
+    print(result['sources'])
