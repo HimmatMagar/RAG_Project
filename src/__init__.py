@@ -1,7 +1,7 @@
 import os
 from ingestion import DocsLoader
 from chunking import Chunking
-from indexing import VectorStore, PRESIST_DIR
+from vector import VectorStore, PRESIST_DIR
 from retriever import Retriever
 from generation import Generation
 
