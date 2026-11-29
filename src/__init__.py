@@ -12,14 +12,14 @@ class Pipeline:
         self.db = None
         self.retriever = None
 
-    def _build_db(self):
+    def _build_db(self, docs:str = None):
         """
         Load/chunk/index only if the DB doesn't exist yet.
         """
         if os.path.exists(PRESIST_DIR):
             self.db = VectorStore().get_vector_store()
         else:
-            docs = DocsLoader().LoadDocs("data/Rich-Dad-Poor-Dad-eBook.pdf")
+            docs = DocsLoader().LoadDocs(file_path=docs)
             chunks = Chunking(docs).Chunk()
             self.db = VectorStore(chunks=chunks).get_vector_store()
         return self.db
